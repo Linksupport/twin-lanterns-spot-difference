@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <div id="brand">
+    <h1>Twin Lanterns</h1>
+    <span id="levelName">Harbor at Dusk</span>
+  </div>
+  <div id="stats">
+    <div id="foundBox">
+      <span id="foundText">0 of 7 found</span>
+      <span id="dots">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </span>
+    </div>
+    <div id="timerBox"><span class="label">time</span><span id="timer">0:00</span></div>
+    <div id="mistBox"><span class="label">miss</span><span id="mistakes">0</span></div>
+    <div id="scoreBox"><span class="label">score</span><span id="score">0</span></div>
+  </div>
+  <div id="buttons">
+    <button id="hintBtn" type="button">Hint ×3</button>
+    <button id="muteBtn" type="button" aria-pressed="false">Sound: on</button>
+  </div>
+  <nav id="levels" aria-label="Level select">
+    <button type="button" data-level="0" class="pill">1 · Harbor</button>
+    <button type="button" data-level="1" class="pill">2 · Garden</button>
+    <button type="button" data-level="2" class="pill">3 · Bakery</button>
+  </nav>
+  <p id="helpLine">
+    Click a difference on either picture · H hint · R restart level · 1–3 choose level · M mute
+  </p>
+</header>
+<main id="stage">
+  <canvas id="board" width="1280" height="560"></canvas>
+</main>
+<div id="overlay" hidden>
+  <div id="panel" role="dialog" aria-live="polite"></div>
+</div>
+<div id="toast" hidden></div>
+<script type="module">
+import "./src/scenes.js";
+import "./src/audio.js";
+import "./src/game.js";
+</script>
+</body>
+</html>
